@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Blending Meanings | การผสมความหมายในโหราศาสตร์ตะวันตก</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@300;400;500;600&family=Prompt:wght@300;400;500;600&family=Sriracha&display=swap" rel="stylesheet" />
+  <style>
+    /* หากมีไฟล์ฟอนต์ JS Toomtam อยู่ในโฟลเดอร์เดียวกับ index.html สามารถลบคอมเมนต์ @font-face ด้านล่างเพื่อเปิดใช้งานได้ครับ
+    @font-face {
+      font-family: 'JS Toomtam';
+      src: url('JSToomtam.ttf') format('truetype');
+      font-display: swap;
+    }
+    */
+    :root {
+      --font-heading: 'JS Toomtam', 'Mali', 'Sriracha', cursive;
+      --font-body: 'Prompt', 'Noto Sans Thai', sans-serif;
+      --bg-top: #2b1055;
+      --bg-mid: #5b2a86;
+      --bg-bottom: #ffd6e8;
+      --card-bg: rgba(255, 255, 255, 0.94);
+      --text-main: #2d1b4e;
+      --text-muted: #5c4b7d;
+      --accent-purple: #6b21a8;
+      --accent-pink: #ec4899;
+      --lv-easy: #10b981;
+      --lv-mid: #f59e0b;
+      --lv-hard: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: var(--font-body);
+      color: var(--text-main);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 45%, var(--bg-bottom) 100%);
+      min-height: 100vh;
+      line-height: 1.65;
+      padding-bottom: 64px;
+    }
+
+    header {
+      text-align: center;
+      padding: 56px 20px 28px;
+      color: #ffffff;
+    }
+
+    header h1 {
+      font-family: var(--font-heading);
+      font-size: clamp(2.3rem, 5vw, 3.7rem);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+      margin-bottom: 12px;
+    }
+
+    header p {
+      max-width: 760px;
+      margin: 0 auto;
+      font-size: 1.02rem;
+      color: #f3e8ff;
+      font-weight: 300;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .formula-banner {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 18px 22px;
+      margin: 0 auto 28px;
+      max-width: 880px;
+      color: #fff;
+      text-align: center;
+    }
+
+    .formula-banner strong {
+      font-family: var(--font-heading);
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: #ffd6e8;
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    .controls {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 32px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: 2px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.96);
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--text-main);
+      outline: none;
+      box-shadow: 0 6px 20px rgba(43, 16, 85, 0.25);
+    }
+
+    .search-box input:focus {
+      border-color: var(--accent-pink);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      padding: 8px 16px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(255, 255, 255, 0.6);
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      background: #ffffff;
+      color: var(--accent-purple);
+      border-color: #ffffff;
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .section-group {
+      margin-bottom: 36px;
+    }
+
+    .group-title {
+      font-family: var(--font-heading);
+      font-size: 1.8rem;
+      color: #ffffff;
+      text-shadow: 0 2px 10px rgba(43, 16, 85, 0.3);
+      margin-bottom: 14px;
+      padding-left: 6px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 20px;
+      padding: 22px;
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+      box-shadow: 0 10px 24px rgba(43, 16, 85, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(43, 16, 85, 0.24);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .badge {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: #fff;
+    }
+
+    .badge.easy { background: var(--lv-easy); }
+    .badge.mid { background: var(--lv-mid); }
+    .badge.hard { background: var(--lv-hard); }
+
+    .formula-tag {
+      font-size: 0.78rem;
+      color: var(--accent-purple);
+      background: #f3e8ff;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .card h3 {
+      font-family: var(--font-heading);
+      font-size: 1.48rem;
+      color: var(--bg-top);
+      margin-bottom: 6px;
+    }
+
+    .card .summary {
+      font-size: 0.91rem;
+      color: #3f3060;
+      margin-bottom: 14px;
+    }
+
+    .card .cta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent-pink);
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(25, 9, 48, 0.72);
+      backdrop-filter: blur(5px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #ffffff;
+      border-radius: 24px;
+      max-width: 760px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 28px;
+      position: relative;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      animation: popIn 0.2s ease;
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.95); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: none;
+      background: #f3e8ff;
+      color: var(--accent-purple);
+      font-size: 1.25rem;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .modal-header {
+      margin-bottom: 14px;
+      padding-right: 42px;
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-heading);
+      font-size: 2rem;
+      color: var(--bg-top);
+      line-height: 1.15;
+    }
+
+    .modal-header .subtitle {
+      font-size: 0.9rem;
+      color: #6b5b95;
+      margin-top: 4px;
+    }
+
+    .modal-info-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .info-pill {
+      background: #f8f2ff;
+      color: var(--accent-purple);
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-weight: 500;
+    }
+
+    .tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      border-bottom: 2px solid #f1e8ff;
+      padding-bottom: 10px;
+      margin-bottom: 18px;
+    }
+
+    .tab-btn {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      padding: 7px 14px;
+      border-radius: 10px;
+      border: none;
+      background: #f5f0ff;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 500;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--accent-purple), var(--accent-pink));
+      color: #fff;
+    }
+
+    .tab-content {
+      font-size: 0.96rem;
+      color: #362559;
+      background: #fdf9ff;
+      padding: 18px;
+      border-radius: 16px;
+      border: 1px solid #f0e3ff;
+    }
+
+    .tab-content h4 {
+      font-family: var(--font-heading);
+      font-size: 1.32rem;
+      color: var(--accent-purple);
+      margin-bottom: 8px;
+    }
+
+    .tab-content ol, .tab-content ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    .tab-content li {
+      margin-bottom: 6px;
+    }
+
+    .top-btn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: none;
+      background: var(--accent-purple);
+      color: #fff;
+      font-size: 1.2rem;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(43, 16, 85, 0.35);
+      display: none;
+      z-index: 900;
+    }
+
+    .top-btn.show {
+      display: block;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #fff;
+      padding: 40px 20px;
+      font-size: 1.05rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Blending Meanings</h1>
+    <p>ฝึกประกอบประโยคและผสมความหมายทางโหราศาสตร์ตะวันตก ตั้งแต่การจับคู่ทีละ 2 อย่าง ไปจนถึงการสังเคราะห์ครบทั้ง ดาว ราศี เรือนชะตา และมุมสัมพันธ์</p>
+  </header>
+
+  <main class="container">
+    <div class="formula-banner">
+      <strong>หัวใจของการผสมความหมาย</strong>
+      ดาวเคราะห์ = "ทำอะไร / บทบาทไหน" • ราศี = "สไตล์อย่างไร" • เรือนชะตา (บ้าน) = "เกิดที่เรื่องใดในชีวิต" • มุมสัมพันธ์ = "เชื่อมโยงกับพลังงานอื่นแบบไหน"
+    </div>
+
+    <section class="controls">
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="ค้นหา เช่น บ้านกับราศี, ดาว ราศี บ้าน, มุมสัมพันธ์, การเงิน..." />
+      </div>
+      <div class="filter-row" id="levelFilters">
+        <button class="filter-btn active" data-level="all">ทุกระดับ (ง่าย → ยาก)</button>
+        <button class="filter-btn" data-level="easy">ระดับง่าย: รวมทีละ 2</button>
+        <button class="filter-btn" data-level="mid">ระดับปานกลาง: รวมทีละ 3</button>
+        <button class="filter-btn" data-level="hard">ระดับสูง: รวมแบบผสมเต็มรูปแบบ</button>
+      </div>
+    </section>
+
+    <div id="lessonsContainer"></div>
+  </main>
+
+  <div class="modal-backdrop" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true">
+      <button class="close-btn" id="closeModal" aria-label="ปิด">×</button>
+      <div class="modal-header">
+        <h2 id="mTitle"></h2>
+        <div class="subtitle" id="mSubtitle"></div>
+      </div>
+      <div class="modal-info-row">
+        <span class="info-pill" id="mLevel"></span>
+        <span class="info-pill" id="mFormula"></span>
+      </div>
+      <div class="tabs" id="modalTabs">
+        <button class="tab-btn active" data-tab="rule">สูตรการรวมความหมาย</button>
+        <button class="tab-btn" data-tab="example">ตัวอย่างแปลทีละขั้น</button>
+        <button class="tab-btn" data-tab="tips">ข้อควรระวังสำหรับมือใหม่</button>
+      </div>
+      <div class="tab-content" id="tabContent"></div>
+    </div>
+  </div>
+
+  <button class="top-btn" id="topBtn" title="กลับขึ้นด้านบน">↑</button>
+
+  <script>
+    const levelMeta = {
+      easy: { title: "ระดับง่าย: การรวมความหมายทีละ 2 (Pair Blending)", badge: "ง่าย • รวม 2" },
+      mid: { title: "ระดับปานกลาง: การรวมความหมายทีละ 3 (Triad Synthesis)", badge: "ปานกลาง • รวม 3" },
+      hard: { title: "ระดับสูง: การรวมความหมายแบบผสม (Full Chart Blending)", badge: "สูง • ผสมเต็ม" }
+    };
+
+    const lessonsData = [
+      {
+        title: "ราศี + ดาวเคราะห์ (Sign + Planet)",
+        level: "easy",
+        formula: "ดาว (อะไร) + ราศี (อย่างไร)",
+        summary: "จุดเริ่มต้นที่ง่ายที่สุดของการอ่านดวง คือดูว่าดาวดวงนั้น 'แต่งตัว' และแสดงออกในสไตล์ของราศีใด",
+        rule: "ให้ตั้งคำว่า 'ดาว = พลังงาน/หน้าที่' แล้วตามด้วย 'ราศี = นิสัย/วิธีแสดงออก' โดยไม่ต้องรีบผูกกับเรื่องราวในชีวิตจริง (เรือนชะตา) เพื่อให้จับแก่นนิสัยได้แม่นยำก่อน",
+        steps: [
+          "ตัวอย่าง: <strong>Venus (ความรัก/ความงาม) + ราศีเมษ (ตรงไปตรงมา/ใจร้อน)</strong>",
+          "แปลทีละส่วน: ความรักและการดึงดูด + สไตล์พุ่งชน เปิดเผย ชอบความท้าทาย",
+          "ประกอบประโยค: 'แสดงความรักแบบชัดเจน รวดเร็ว ไม่ชอบอ้อมค้อม และชอบเป็นฝ่ายเริ่มต้นก่อน'"
+        ],
+        tips: "ระวังอย่าให้ราศีกลบดาว เช่น ดาวอังคาร (การลงมือทำ) ในราศีมีน (อ่อนโยน/จินตนาการ) ไม่ได้แปลว่าไม่กล้าลงมือ แต่แปลว่า 'ลงมือทำตามแรงบันดาลใจหรือความรู้สึก'"
+      },
+      {
+        title: "บ้าน (เรือน) + ราศี (House + Sign)",
+        level: "easy",
+        formula: "เรือน (เรื่องใด) + ราศี (บรรยากาศ/สไตล์)",
+        summary: "ใช้สำหรับอ่าน 'หน้าต่างของแต่ละเรื่องในชีวิต' แม้เรือนนั้นจะไม่มีดาวสถิตอยู่เลยก็ตาม",
+        rule: "ดูว่าขอบเรือน (Cusp) ของบ้านนั้นเปิดที่ราศีอะไร เพื่อเข้าใจบรรยากาศ ทัศนคติ และรูปแบบที่เจ้าชะตามักเผชิญในเรื่องของบ้านนั้น",
+        steps: [
+          "ตัวอย่าง: <strong>เรือนที่ 2 (การเงิน/คุณค่า) + ราศีพฤษภ (มั่นคง/ช้าแต่มั่น)</strong>",
+          "แปลทีละส่วน: เรื่องการเงินและการหาเงิน + สไตล์เน้นความปลอดภัย คุ้มค่า จับต้องได้",
+          "ประกอบประโยค: 'มีทัศนคติทางการเงินที่เน้นความมั่นคงระยะยาว ค่อย ๆ เก็บออม และให้ค่ากับของที่มีคุณภาพใช้ได้นาน'"
+        ],
+        tips: "วิธีนี้มีประโยชน์มากเวลาเจอ 'เรือนว่างเปล่า (Empty House)' เพราะจะช่วยให้คุณยังมีคำตอบเบื้องต้นให้เจ้าของดวงได้เสมอ"
+      },
+      {
+        title: "บ้าน (เรือน) + ดาวเคราะห์ (House + Planet)",
+        level: "easy",
+        formula: "ดาว (บทบาท) + เรือน (สนามแข่งขัน)",
+        summary: "บอกว่าพลังงานของดาวดวงนั้นถูกนำไปใช้ 'ในพื้นที่ใด' ของชีวิตจริงเป็นหลัก",
+        rule: "คิดภาพว่าดาวคือ 'นักแสดง' และเรือนคือ 'เวที' การเอาดาวไปวางในเรือนจะบอกว่าเรื่องนั้น ๆ ของชีวิตจะมีความโดดเด่นหรือเกิดบทเรียนตามความหมายของดาว",
+        steps: [
+          "ตัวอย่าง: <strong>Saturn (วินัย/ขีดจำกัด) + เรือนที่ 2 (การเงิน)</strong>",
+          "แปลทีละส่วน: ความรับผิดชอบ วินัย บททดสอบของเวลา + เรื่องรายได้และทรัพย์สินส่วนตัว",
+          "ประกอบประโยค: 'การเงินต้องอาศัยการวางระบบ วินัย และความอดทน มักไม่ค่อยได้มาแบบฟลุก ๆ แต่มั่นคงขึ้นเรื่อย ๆ ตามวัย'"
+        ],
+        tips: "อย่าเพิ่งตีความดาวเสาร์หรือพลูโตว่า 'แย่' ให้มองเป็น 'โจทย์สำคัญที่เจ้าชะตาต้องฝึกฝนในเรือนนั้น'"
+      },
+      {
+        title: "ดาว + ราศี + บ้าน (Planet + Sign + House)",
+        level: "mid",
+        formula: "อะไร + อย่างไร + ที่ไหน",
+        summary: "สูตรทองคำ 3 ชั้นของโหราศาสตร์ตะวันตกที่ช่วยให้การทำนายเจาะจงและเห็นภาพชัดเจนขึ้นมาก",
+        rule: "ประกอบประโยคเรียงจาก <strong>(1) ดาวเคราะห์</strong> ทำหน้าที่เป็นประธาน, <strong>(2) ราศี</strong> เป็นคำขยายกริยา (บอกว่าทำสไตล์ไหน) และ <strong>(3) เรือนชะตา</strong> เป็นสถานที่หรือเรื่องราวในชีวิตที่เกิดขึ้นจริง",
+        steps: [
+          "ตัวอย่าง: <strong>Mercury (การสื่อสาร) + ราศีเมถุน (ไว/หลากหลาย) + เรือนที่ 10 (อาชีพ/ชื่อเสียง)</strong>",
+          "ขั้นที่ 1 (ดาว + ราศี): สื่อสารคล่อง เรียนรู้ไว ชอบแลกเปลี่ยนไอเดียหลายมุม",
+          "ขั้นที่ 2 (เติมเรือน): นำความสามารถนั้นไปใช้ในพื้นที่ของอาชีพ ชื่อเสียง และภาพลักษณ์สาธารณะ",
+          "ประโยคสมบูรณ์: 'โดดเด่นในสายอาชีพที่ต้องใช้การสื่อสาร งานเขียน การสอน หรือการประสานงานที่คล่องตัวและหลากหลาย'"
+        ],
+        tips: "หากในเรือนเดียวมีดาวหลายดวง (Stellium) ให้จับคู่ทีละดวงด้วยสูตร 3 ชั้นนี้ก่อน แล้วค่อยดูภาพรวมว่าเรื่องใดถูกเน้นซ้ำบ่อยที่สุด"
+      },
+      {
+        title: "ดาว + ราศี + บ้าน + เจ้าเรือน (Rulership Chain)",
+        level: "mid",
+        formula: "เรือนว่าง → ตามไปดูดาวเจ้าเรือน",
+        summary: "ยกระดับการอ่านโดยตามรอย 'ผู้ดูแลบ้าน' ว่าไปทำงานอยู่ที่บ้านหลังไหน เพื่อเชื่อมโยงเรื่องราวในชีวิต",
+        rule: "เมื่อต้องการอ่านเรือนใดก็ตาม ให้ดูราศีหน้าเรือนนั้น → หาว่าดาวใดเป็นเจ้าเรือน → แล้วตามไปดูว่าดาวเจ้าเรือนดวงนั้นไปอยู่ 'ราศีอะไร' และ 'เรือนไหน'",
+        steps: [
+          "ตัวอย่าง: <strong>เรือนที่ 7 (คู่ครอง) เปิดราศีกรกฎ → เจ้าเรือนคือ Moon → ไปอยู่เรือนที่ 11 (สังคม/เพื่อน) ราศีกุมภ์</strong>",
+          "ขั้นที่ 1: คู่ครอง/ความสัมพันธ์ (เรือน 7) มีพื้นฐานอบอุ่นดูแลกัน (กรกฎ)",
+          "ขั้นที่ 2: ตัวแทนความสัมพันธ์ (Moon) ไปอยู่ในพื้นที่เพื่อนฝูง/คอมมูนิตี้ (เรือน 11) แบบรักอิสระ (กุมภ์)",
+          "ประโยคสมบูรณ์: 'มีโอกาสพบคู่ครองจากกลุ่มเพื่อนหรือสังคมออนไลน์ และต้องการความสัมพันธ์ที่เป็นทั้งเพื่อนที่เข้าใจและให้พื้นที่อิสระต่อกัน'"
+        ],
+        tips: "เทคนิคนี้ช่วยให้คุณอ่านดวงได้ลึกขึ้นทันทีแม้จะยังไม่ดูมุมสัมพันธ์ (Aspect) เพราะมันเชื่อมโยง 2 เรือนเข้าด้วยกันอย่างมีเหตุผล"
+      },
+      {
+        title: "ดาว + ราศี + บ้าน + มุมสัมพันธ์ (Aspect Integration)",
+        level: "hard",
+        formula: "จุดตั้งต้น (3 ชั้น) + มุม (แรงส่ง/แรงต้าน) + ดาวคู่กรณี",
+        summary: "การอ่านแบบครบวงจรที่ใส่ 'พลวัต' และความเชื่อมโยงระหว่างสองพลังงานในดวงชะตา",
+        rule: "เริ่มจากสร้างประโยคหลักของดาว A (ดาว+ราศี+บ้าน) และดาว B (ดาว+ราศี+บ้าน) จากนั้นดู 'ชนิดของมุม' เพื่อเชื่อมสองประโยคเข้าด้วยกัน เช่น <em>Trine = ไหลลื่น/หนุนกัน</em>, <em>Square = ขัดแย้ง/บีบให้ปรับตัว</em>, <em>Opposition = ดึงสองขั้ว/ต้องสมดุล</em>",
+        steps: [
+          "<strong>ดาว A:</strong> Saturn (วินัย) + พฤษภ (มั่นคง) + เรือนที่ 2 (การเงิน)",
+          "<strong>ดาว B:</strong> Venus (ความสุข/ความสวย) + สิงห์ (โดดเด่น/ให้รางวัล) + เรือนที่ 5 (งานอดิเรก/ความบันเทิง)",
+          "<strong>มุมสัมพันธ์:</strong> Square (90° — แรงตึงเครียดที่ต้องจัดสมดุล)",
+          "<strong>ประโยคสังเคราะห์:</strong> 'เกิดแรงดึงระหว่างความต้องการคุมงบและสร้างความมั่นคงทางการเงินอย่างมีวินัย (Saturn เรือน 2) กับความอยากใช้จ่ายเพื่อความสุข ความสร้างสรรค์ หรือให้รางวัลตัวเองอย่างเต็มที่ (Venus เรือน 5) ทางออกคือการตั้งงบประมาณสำหรับความสุขไว้อย่างชัดเจน'"
+        ],
+        tips: "สำหรับมุม Square หรือ Opposition อย่าสรุปแค่ว่า 'ทะเลาะกัน' หรือ 'ไม่ดี' ให้จบประโยคด้วย 'แนวทางสร้างสมดุล' เพื่อช่วยให้คนฟังนำไปใช้จริงได้"
+      },
+      {
+        title: "การสังเคราะห์ทั้งแกนเรือนและดาวใหญ่ (Full Chart Synthesis)",
+        level: "hard",
+        formula: "Big Three + แกนเรือน (1–7 / 4–10) + Aspect หลัก",
+        summary: "ระดับสูงสุดของการผสมความหมาย คือการเล่าเรื่องราวชีวิตให้ต่อเนื่องเป็นภาพเดียวโดยไม่แยกส่วน",
+        rule: "เลือกประเด็นที่เจ้าชะตาถาม (เช่น การงานหรือความรัก) แล้วดึงข้อมูล 3 ส่วนมาวางคู่กัน: (1) ตัวตนหลัก (Big Three), (2) เรือนที่เกี่ยวข้อง + เจ้าเรือน และ (3) มุมสัมพันธ์ที่แรงที่สุด (เช่น Conjunction, Square, Opposition) ที่แตะจุดนั้น",
+        steps: [
+          "<strong>โจทย์สมมติ:</strong> เจ้าชะตาอยากรู้ทิศทางงานที่เหมาะ",
+          "<strong>Step 1 (Big Three):</strong> ลัคนามังกร (ภาพลักษณ์จริงจังเป็นระบบ) + อาทิตย์เมษเรือน 3 (ใจจริงชอบคิดไว พูดตรง บุกเบิก)",
+          "<strong>Step 2 (เรือน 10):</strong> MC กุมภ์ (งานสมัยใหม่/ออนไลน์) เจ้าเรือนอยู่เรือน 6 (งานประจำที่ยืดหยุ่น)",
+          "<strong>Step 3 (Aspect):</strong> อาทิตย์เมษทำมุม Trine กับ MC และทำมุม Square กับลัคนา",
+          "<strong>ประโยคสังเคราะห์:</strong> 'เหมาะกับงานสื่อสารหรือคอนเทนต์ออนไลน์ที่มีอิสระในการคิดค้นวิธีใหม่ ๆ โดยใช้ภาพลักษณ์ที่ดูน่าเชื่อถือเป็นระบบช่วยประคองไฟความใจร้อนให้เดินหน้าได้อย่างยั่งยืน'"
+        ],
+        tips: "การสังเคราะห์ที่ดีไม่จำเป็นต้องพูดทุกดาวในดวง แต่ควรเลือกเฉพาะ 3–5 จุดที่ 'ส่งเสียงดังที่สุด' และเชื่อมโยงกับคำถามของเจ้าชะตาจริง ๆ"
+      }
+    ];
+
+    const container = document.getElementById("lessonsContainer");
+    const searchInput = document.getElementById("searchInput");
+    const levelBtns = document.querySelectorAll("#levelFilters .filter-btn");
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const closeModalBtn = document.getElementById("closeModal");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    const tabContent = document.getElementById("tabContent");
+    const topBtn = document.getElementById("topBtn");
+
+    let activeLevel = "all";
+    let selectedLesson = null;
+
+    function renderLessons() {
+      const q = searchInput.value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      const filtered = lessonsData.filter(l => {
+        const matchLevel = activeLevel === "all" || l.level === activeLevel;
+        const matchSearch =
+          l.title.toLowerCase().includes(q) ||
+          l.formula.toLowerCase().includes(q) ||
+          l.summary.toLowerCase().includes(q) ||
+          l.rule.toLowerCase().includes(q) ||
+          l.steps.some(s => s.toLowerCase().includes(q));
+        return matchLevel && matchSearch;
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `<div class="empty-state">ไม่พบหัวข้อที่ตรงกับคำค้นหา ลองพิมพ์เช่น "ราศี", "บ้าน", "3" หรือ "มุมสัมพันธ์" ครับ</div>`;
+        return;
+      }
+
+      ["easy", "mid", "hard"].forEach(lv => {
+        const items = filtered.filter(l => l.level === lv);
+        if (items.length === 0) return;
+
+        const section = document.createElement("section");
+        section.className = "section-group";
+
+        const title = document.createElement("h2");
+        title.className = "group-title";
+        title.textContent = levelMeta[lv].title;
+        section.appendChild(title);
+
+        const grid = document.createElement("div");
+        grid.className = "grid";
+
+        items.forEach(l => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `
+            <div>
+              <div class="card-top">
+                <span class="badge ${l.level}">${levelMeta[l.level].badge}</span>
+                <span class="formula-tag">${l.formula}</span>
+              </div>
+              <h3>${l.title}</h3>
+              <p class="summary">${l.summary}</p>
+            </div>
+            <div class="cta">กดดูสูตรและตัวอย่างแปลทีละขั้น →</div>
+          `;
+          card.addEventListener("click", () => openModal(l));
+          grid.appendChild(card);
+        });
+
+        section.appendChild(grid);
+        container.appendChild(section);
+      });
+    }
+
+    function openModal(l) {
+      selectedLesson = l;
+      document.getElementById("mTitle").textContent = l.title;
+      document.getElementById("mSubtitle").textContent = l.summary;
+      document.getElementById("mLevel").textContent = levelMeta[l.level].badge;
+      document.getElementById("mFormula").textContent = `สูตร: ${l.formula}`;
+
+      tabBtns.forEach(b => b.classList.remove("active"));
+      tabBtns[0].classList.add("active");
+      showTab("rule");
+
+      modalBackdrop.classList.add("open");
+    }
+
+    function showTab(tabKey) {
+      if (!selectedLesson) return;
+      if (tabKey === "rule") {
+        tabContent.innerHTML = `
+          <h4>สูตรการรวมความหมาย</h4>
+          <p>${selectedLesson.rule}</p>
+        `;
+      } else if (tabKey === "example") {
+        const list = selectedLesson.steps.map(s => `<li>${s}</li>`).join("");
+        tabContent.innerHTML = `
+          <h4>ตัวอย่างแปลทีละขั้น</h4>
+          <ol>${list}</ol>
+        `;
+      } else if (tabKey === "tips") {
+        tabContent.innerHTML = `
+          <h4>ข้อควรระวังสำหรับมือใหม่</h4>
+          <p>${selectedLesson.tips}</p>
+        `;
+      }
+    }
+
+    levelBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        levelBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeLevel = btn.dataset.level;
+        renderLessons();
+      });
+    });
+
+    searchInput.addEventListener("input", renderLessons);
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        tabBtns.forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        showTab(btn.dataset.tab);
+      });
+    });
+
+    closeModalBtn.addEventListener("click", () => modalBackdrop.classList.remove("open"));
+    modalBackdrop.addEventListener("click", (e) => {
+      if (e.target === modalBackdrop) modalBackdrop.classList.remove("open");
+    });
+
+    window.addEventListener("scroll", () => {
+      if (window.scrollY > 250) {
+        topBtn.classList.add("show");
+      } else {
+        topBtn.classList.remove("show");
+      }
+    });
+
+    topBtn.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    renderLessons();
+  </script>
+</body>
+</html>
